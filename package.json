@@ -1,6 +1,6 @@
 {
   "name": "bursa-open-data-js",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bursa Open Data API wrapper - Bursa Büyükşehir Belediyesi Açık Yeşil Portalı ve API Gateway için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
