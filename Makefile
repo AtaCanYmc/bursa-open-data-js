@@ -9,7 +9,7 @@ help:
 	@echo "  make format         - Prettier ile biçimlendir"
 	@echo "  make test           - Çevrimdışı birim testleri"
 	@echo "  make test-coverage  - Kapsam raporu ile birim testleri"
-	@echo "  make test-live      - Canlı İBB API entegrasyon testleri"
+	@echo "  make test-live      - Canlı Bursa API entegrasyon testleri"
 	@echo "  make check          - build + typecheck + lint + test"
 	@echo "  make clean          - Derleme ve kapsam çıktılarını temizle"
 

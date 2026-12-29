@@ -1,62 +1,139 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="bursa-open-data-js logo" width="160" height="160" />
+  <a href="https://atacanymc.com.tr/bursa-open-data-js/">
+    <img src="site/assets/og.png" alt="bursa-open-data-js: afet toplanma alanlarının işaretlendiği Bursa ilçe haritası" width="860" />
+  </a>
 </p>
 
 # bursa-open-data-js
 
-Bursa Büyükşehir Belediyesi Açık Yeşil Portalı (`acikyesil.bursa.bel.tr`) ve API Gateway (`bapi.bursa.bel.tr/apigateway/`) için TypeScript ve JavaScript istemci kütüphanesi, terminal CLI aracı ve Model Context Protocol (MCP) sunucusu.
-
 [![CI](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml)
-[![Pages Deployment](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/pages.yml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Node Version](https://img.shields.io/badge/Node-%3E%3D22.12.0-339933.svg)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6.svg)](https://www.typescriptlang.org/)
+[![Lisans](https://img.shields.io/badge/lisans-Apache--2.0-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
 
-[Türkçe](README.md) | [English](README.en.md) | [Canlı Tanıtım ve Dokümantasyon](https://atacanymc.github.io/bursa-open-data-js/)
+Bursa Büyükşehir Belediyesi API Gateway servisleri ve Bursa Açık Yeşil portalı için TypeScript istemcisi, terminal aracı ve MCP sunucusu. Baraj doluluğu, hal fiyatları, toplanma alanları, turizm noktaları ve ilçe sınırları tek paketten sorgulanır. API anahtarı gerekmez.
 
----
+[Web sitesi](https://atacanymc.com.tr/bursa-open-data-js/) | [Dokümantasyon](https://atacanymc.com.tr/bursa-open-data-js/docs/) | [English](README.en.md)
 
-## Bir Bakışta
+## Kurulum
 
-| Bileşen | Giriş Noktası | Kapsam |
-| :--- | :--- | :--- |
-| Kütüphane | `import { BursaAPI } from "bursa-open-data-js"` | 6 servis ad alanı (`ckan`, `buski`, `belediye`, `turizm`, `cbs`, `istirakler`), `CKANQueryBuilder`, önbellek, retry, zaman aşımı, şema doğrulama, sağlık kontrolü, akış ve GeoJSON. |
-| CLI | `bursa-cli` | `search`, `inspect`, `hal`, `etkinlik`, `baraj`, `endpoints`, `call`, `health` ve `completion` komutları; tablo, JSON, CSV ve NDJSON çıktısı. |
-| MCP Sunucusu | `bursa-mcp` | Açık Yeşil CKAN kataloğu, Datastore ve tüm Bursa servis metotları için 6 stdio MCP aracı. |
+Paket npm'de henüz yayımlanmadı. Node.js 22.12 veya üzeriyle kaynaktan derleyin:
 
-## Hızlı Başlangıç
+```bash
+git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
+cd bursa-open-data-js
+npm install
+npm run build
+npm link
+```
+
+`npm link`, `bursa-cli` ve `bursa-mcp` komutlarını ekler. Kütüphaneyi kendi projenize `npm install ../bursa-open-data-js` ile kurun. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
+
+## Kullanım
+
+### Kütüphane
 
 ```typescript
-import { BursaAPI, checkApiHealth } from "bursa-open-data-js";
+import { BursaAPI } from "bursa-open-data-js";
 
 const api = new BursaAPI({ cache: true, retry: true, timeoutMs: 10_000 });
 
-const baraj = await api.buski.getBarajDolulukGunluk();
+// 2025 ilçe nüfusları ve sınırları
+const ilceler = await api.cbs.getIlceNufus(2025);
+console.log(ilceler.features.map((ilce) => ilce.properties.AD));
+
+// Afet toplanma alanları, haritaya hazır GeoJSON
+const alanlar = await api.cbs.getToplanmaAlanlari();
+console.log(`${alanlar.features.length} toplanma alanı`);
+
+// Toptancı hali fiyatları
 const hal = await api.belediye.getHalFiyatlari();
-const muzeler = await api.turizm.getMuzeler(); // Doğrudan GeoJSON FeatureCollection
-const toplanma = await api.cbs.getToplanmaAlanlari();
-const katalog = await api.ckan.searchPackages("buski", { rows: 5 });
-const health = await checkApiHealth(api);
+console.log(hal[0].urun_ad, hal[0].min, hal[0].max);
+```
+
+### CLI
+
+```bash
+bursa-cli hal --limit 4
+```
+
+```text
+┌────────────────┬──────────┬───────┬────────┬───────┬────────────┐
+│ urun           │ kategori │ min   │ max    │ birim │ tarih      │
+├────────────────┼──────────┼───────┼────────┼───────┼────────────┤
+│ Çilek          │ Meyve    │ 60,00 │ 210,00 │ Kg.   │ 22.10.2026 │
+│ Üzüm Red globe │ Meyve    │ 50,00 │ 80,00  │ kg    │ 22.10.2026 │
+│ İncir (Beyaz)  │ Meyve    │ 50,00 │ 90,00  │ Kg.   │ 22.10.2026 │
+│ Şeftali        │ Meyve    │ 20,00 │ 60,00  │ (kg)  │ 22.10.2026 │
+└────────────────┴──────────┴───────┴────────┴───────┴────────────┘
+```
+
+Diğer komutlar: `search`, `inspect`, `etkinlik`, `baraj`, `endpoints`, `call`, `health`, `completion`. Çıktı biçimleri: `table`, `json`, `csv`, `ndjson`.
+
+### MCP sunucusu
+
+Claude Desktop, Cursor ve diğer MCP istemcilerinin yapılandırmasına ekleyin:
+
+```json
+{
+  "mcpServers": {
+    "bursa-open-data": {
+      "command": "node",
+      "args": ["/mutlak/yol/bursa-open-data-js/dist/mcp/index.js"]
+    }
+  }
+}
+```
+
+## Servisler
+
+| Ad alanı | Kapsam | Metot |
+| :--- | :--- | ---: |
+| `api.cbs` | İlçe ve mahalle sınırları, toplanma alanları, nüfus, göller ve akarsular | 8 |
+| `api.turizm` | Müze, plaj, kaplıca, park ve diğer turizm noktaları | 20 |
+| `api.belediye` | Hal fiyatları, etkinlikler, ihaleler, meclis kararları, muhtarlar | 15 |
+| `api.buski` | Baraj doluluğu, verilen su, su kesintileri | 10 |
+| `api.ckan` | Açık Yeşil veri seti kataloğu | 14 |
+| `api.istirakler` | BESAŞ, BURFAŞ ve BURULAŞ | 4 |
+
+> [!NOTE]
+> 29 Aralık 2026 yoklamasında 12 metodun belediye tarafındaki servisi `HTTP 500` döndürdü. Etkilenen metotlar, imzalar ve kaynak adresleri [uç nokta referansındadır](docs/ENDPOINTS.md).
+
+## Mimari
+
+Üç arayüz aynı istemciyi kullanır. Önbellek, yeniden deneme, süre sınırı ve doğrulama tüm servislerde aynı biçimde çalışır.
+
+```mermaid
+flowchart LR
+    App["Uygulamanız"] --> API["BursaAPI"]
+    MCP["bursa-mcp"] --> API
+    CLI["bursa-cli"] --> Client["BursaClient"]
+    API --> Client
+    Client --> Core["Önbellek, yeniden deneme, süre sınırı, doğrulama"]
+    Core --> Gateway["bapi.bursa.bel.tr: REST ve GeoJSON"]
+    Core --> CKAN["acikyesil.bursa.bel.tr: CKAN v3"]
 ```
 
 ## Dokümantasyon
 
-- [Uç Nokta Referansı](docs/ENDPOINTS.md)
-- [CLI Kılavuzu](docs/CLI.md)
-- [MCP Sunucusu Rehberi](docs/MCP.md)
-- [Kod Örnekleri](docs/EXAMPLES.md)
-- [Test Rehberi](tests/README.md)
-- [Katkı Rehberi](CONTRIBUTING.md) · [Güvenlik Politikası](SECURITY.md) · [Yol Haritası](ROADMAP.md) · [Değişiklik Günlüğü](CHANGELOG.md)
+| Belge | İçerik |
+| :--- | :--- |
+| [Başlangıç](docs/index.md) | Kurulum, ilk istek ve arayüz seçimi |
+| [Kod örnekleri](docs/EXAMPLES.md) | GeoJSON, baraj geçmişi, hal fiyatları, sayfalama, mock test |
+| [Yapılandırma](docs/CONFIGURATION.md) | İstemci seçenekleri, önbellek, yeniden deneme, hata sınıfları |
+| [Uç noktalar](docs/ENDPOINTS.md) | 71 metodun imzası, adresi ve durumu |
+| [CLI](docs/CLI.md) ve [MCP](docs/MCP.md) | Komutlar, araçlar, sınırlar |
+| [Sorun giderme](docs/TROUBLESHOOTING.md) | Bilinen sorunlar ve çözümleri |
+| [Yol haritası](ROADMAP.md) ve [değişiklik günlüğü](CHANGELOG.md) | Planlanan ve tamamlanan işler |
 
-## Geliştirme ve Test
+## Geliştirme
 
 ```bash
-make check             # build + typecheck + lint + test
-npm run test:coverage  # Kapsam raporu ile çevrimdışı testler
-npm run test:live      # Canlı Bursa API entegrasyon testleri (LIVE_API_TESTS=1)
-npm run site:build     # site/ dizinini yeniden üretir
+make check         # derleme, tip denetimi, lint ve çevrimdışı testler
+npm run test:live  # canlı belediye servislerine karşı testler
 ```
+
+Katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md), güvenlik bildirimi [SECURITY.md](SECURITY.md), test yapısı [tests/README.md](tests/README.md) dosyasındadır.
 
 ## Lisans
 
-[Apache-2.0](LICENSE). Bursa Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan bağımsız açık kaynak projesidir.
+Kod [Apache-2.0](LICENSE) lisanslıdır. Bursa Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan bağımsız bir projedir. Veriler [Bursa Açık Veri Lisansı](https://acikyesil.bursa.bel.tr/license) koşullarına tabidir ve kaynak gösterilerek kullanılır.

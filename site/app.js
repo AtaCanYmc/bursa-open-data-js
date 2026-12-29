@@ -1,45 +1,87 @@
-(function () {
-  function jsonp(url) {
-    return new Promise((resolve, reject) => {
-      const cb = "__bursa_demo_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
-      const s = document.createElement("script");
-      const t = setTimeout(() => { cleanup(); reject(new Error("Zaman aşımı")); }, 10000);
-      function cleanup() { clearTimeout(t); delete window[cb]; if (s.parentNode) s.parentNode.removeChild(s); }
-      window[cb] = (d) => { cleanup(); resolve(d); };
-      s.onerror = () => { cleanup(); reject(new Error("Bağlantı hatası")); };
-      s.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb;
-      document.head.appendChild(s);
-    });
-  }
-  const form = document.getElementById("ckan-form");
-  const input = document.getElementById("ckan-query");
-  const statusEl = document.getElementById("ckan-status");
-  const resultsEl = document.getElementById("ckan-results");
-  async function search(q) {
-    if (!statusEl || !resultsEl) return;
-    statusEl.textContent = "acikyesil.bursa.bel.tr sorgulanıyor: " + q + "...";
-    resultsEl.innerHTML = "";
+const root = document.documentElement;
+
+// Tema
+const themeButton = document.getElementById("theme");
+const prefersDark = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (root.style.colorScheme ? root.style.colorScheme === "dark" : prefersDark.matches);
+const labelTheme = () => (themeButton.textContent = isDark() ? "Açık tema" : "Koyu tema");
+themeButton.hidden = false;
+labelTheme();
+prefersDark.addEventListener("change", labelTheme);
+themeButton.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.style.colorScheme = next;
     try {
-      const data = await jsonp("https://acikyesil.bursa.bel.tr/api/3/action/package_search?rows=6&q=" + encodeURIComponent(q));
-      const items = (data && data.result && data.result.results) || [];
-      statusEl.textContent = "Toplam " + (data.result?.count ?? 0) + " veri seti bulundu.";
-      items.forEach((pkg) => {
-        const card = document.createElement("div");
-        card.className = "result-card";
-        const a = document.createElement("a");
-        a.href = "https://acikyesil.bursa.bel.tr/dataset/" + encodeURIComponent(pkg.name);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = pkg.title || pkg.name;
-        card.appendChild(a);
-        resultsEl.appendChild(card);
-      });
-    } catch (e) {
-      statusEl.textContent = "Hata: " + (e?.message || String(e));
+        localStorage.setItem("color-scheme", next);
+    } catch {}
+    labelTheme();
+});
+
+// Veri seti araması. acikyesil.bursa.bel.tr CORS başlığı vermediği için JSONP kullanılır.
+const PORTAL = "https://acikyesil.bursa.bel.tr";
+const form = document.getElementById("search");
+const input = document.getElementById("q");
+const statusLine = document.getElementById("search-status");
+const results = document.getElementById("search-results");
+let latestSearch = 0;
+
+function jsonp(url) {
+    return new Promise((resolve, reject) => {
+        const callback = `bursa_${Date.now()}_${Math.floor(Math.random() * 1e6)}`;
+        const script = document.createElement("script");
+        const finish = (settle, value) => {
+            clearTimeout(timer);
+            script.remove();
+            // Geç gelen yanıt tanımsız fonksiyon hatası vermesin.
+            window[callback] = () => delete window[callback];
+            settle(value);
+        };
+        const timer = setTimeout(() => finish(reject, new Error("Portal 10 saniye içinde yanıt vermedi.")), 10_000);
+        window[callback] = (data) => {
+            finish(resolve, data);
+            delete window[callback];
+        };
+        script.onerror = () => finish(reject, new Error("Portala bağlanılamadı."));
+        script.src = `${url}&callback=${callback}`;
+        document.head.append(script);
+    });
+}
+
+function resultRow(dataset) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `${PORTAL}/dataset/${encodeURIComponent(dataset.name)}`;
+    link.textContent = dataset.title || dataset.name;
+    const formats = document.createElement("span");
+    formats.textContent = [...new Set((dataset.resources ?? []).map((r) => r.format).filter(Boolean))].join(", ");
+    row.append(link, formats);
+    return row;
+}
+
+async function search(term) {
+    const current = (latestSearch += 1);
+    input.value = term;
+    statusLine.textContent = `"${term}" için portal sorgulanıyor.`;
+    results.replaceChildren();
+    try {
+        const data = await jsonp(`${PORTAL}/api/3/action/package_search?rows=6&q=${encodeURIComponent(term)}`);
+        if (current !== latestSearch) return;
+        if (!data?.success) throw new Error("Portal geçersiz bir yanıt döndürdü.");
+        const { count, results: datasets } = data.result;
+        results.replaceChildren(...datasets.map(resultRow));
+        statusLine.textContent = count
+            ? `"${term}" için ${count} veri seti bulundu.${count > datasets.length ? ` İlk ${datasets.length} sonuç gösteriliyor.` : ""}`
+            : `"${term}" için sonuç yok. Daha kısa veya farklı bir terim deneyin.`;
+    } catch (error) {
+        if (current === latestSearch) statusLine.textContent = `${error.message} Biraz sonra yeniden deneyin.`;
     }
-  }
-  if (form && input) {
-    form.addEventListener("submit", (e) => { e.preventDefault(); if (input.value.trim()) search(input.value.trim()); });
-    document.querySelectorAll(".chip[data-query]").forEach((c) => c.addEventListener("click", () => { input.value = c.getAttribute("data-query") || ""; search(input.value); }));
-  }
-})();
+}
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const term = input.value.trim();
+    if (term) search(term);
+});
+for (const button of form.querySelectorAll("[data-q]")) {
+    button.addEventListener("click", () => search(button.dataset.q));
+}
