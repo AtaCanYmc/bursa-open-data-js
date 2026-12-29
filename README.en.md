@@ -6,6 +6,7 @@
 
 # bursa-open-data-js
 
+[![npm](https://img.shields.io/npm/v/bursa-open-data-js)](https://www.npmjs.com/package/bursa-open-data-js)
 [![CI](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
@@ -16,17 +17,11 @@ TypeScript client, terminal tool, and MCP server for the Bursa Metropolitan Muni
 
 ## Installation
 
-The package is not on npm yet. Build it from source with Node.js 22.12 or later:
-
 ```bash
-git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
-cd bursa-open-data-js
-npm install
-npm run build
-npm link
+npm install bursa-open-data-js
 ```
 
-`npm link` adds the `bursa-cli` and `bursa-mcp` commands. To use the library in your own project, run `npm install ../bursa-open-data-js` there. The package is ESM-only and includes type definitions.
+Requires Node.js 22.12 or later. The package is ESM-only and includes type definitions.
 
 ## Usage
 
@@ -55,7 +50,7 @@ Method names are Turkish and response fields keep their upstream names.
 ### CLI
 
 ```bash
-bursa-cli hal --limit 4
+npx -y -p bursa-open-data-js bursa-cli hal --limit 4
 ```
 
 ```text
@@ -79,8 +74,8 @@ Add this to the configuration of Claude Desktop, Cursor, or another MCP client:
 {
   "mcpServers": {
     "bursa-open-data": {
-      "command": "node",
-      "args": ["/absolute/path/bursa-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "bursa-open-data-js", "bursa-mcp"]
     }
   }
 }
@@ -132,6 +127,9 @@ The guides are written in Turkish. Code samples are language-neutral.
 ## Development
 
 ```bash
+git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
+cd bursa-open-data-js
+npm install
 make check         # build, typecheck, lint, and offline tests
 npm run test:live  # tests against live municipal services
 ```

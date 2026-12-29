@@ -1,6 +1,6 @@
 # CLI Kılavuzu
 
-`bursa-cli`, belediye servislerini terminalden sorgular. Komut [kurulumdaki](index.md#kurulum) `npm link` adımından sonra kullanılabilir. Bağlantı kurmadan çalıştırmak için `bursa-cli` yerine `node dist/cli/index.js` yazın.
+`bursa-cli`, belediye servislerini terminalden sorgular. Örnekler [genel kurulumu](index.md#kurulum) varsayar. Kurmadan çalıştırmak için komutun başına `npx -y -p bursa-open-data-js` ekleyin.
 
 ```bash
 bursa-cli hal --limit 4
