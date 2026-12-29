@@ -2,9 +2,9 @@
 import { Command, Option } from "commander";
 import Table from "cli-table3";
 import pc from "picocolors";
-import { pathToFileURL } from "node:url";
 import { BursaClient, RequestOptions } from "../client.js";
 import { checkApiHealth } from "../common/monitoring/healthCheck.js";
+import { isEntrypoint } from "../common/utils/entrypoint.js";
 import { belediye } from "../endpoints/belediye.js";
 import { buski } from "../endpoints/buski.js";
 import { ckan } from "../endpoints/ckan.js";
@@ -490,6 +490,6 @@ export function createProgram(
     return program;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isEntrypoint(import.meta.url)) {
     createProgram().parseAsync(process.argv);
 }
