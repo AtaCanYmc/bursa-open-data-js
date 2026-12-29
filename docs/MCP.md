@@ -4,23 +4,23 @@
 
 ## İstemciye ekleme
 
-Önce paketi [kaynaktan kurun](index.md#kurulum). Ardından Claude Desktop için `claude_desktop_config.json`, Cursor için `.cursor/mcp.json` dosyasına klonun mutlak yolunu ekleyin ve uygulamayı yeniden başlatın:
+Claude Desktop için `claude_desktop_config.json`, Cursor için `.cursor/mcp.json` dosyasına ekleyin ve uygulamayı yeniden başlatın:
 
 ```json
 {
   "mcpServers": {
     "bursa-open-data": {
-      "command": "node",
-      "args": ["/mutlak/yol/bursa-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "bursa-open-data-js", "bursa-mcp"]
     }
   }
 }
 ```
 
-`npm link` adımını uyguladıysanız Claude Code için:
+Claude Code için:
 
 ```bash
-claude mcp add bursa-open-data -- bursa-mcp
+claude mcp add bursa-open-data -- npx -y -p bursa-open-data-js bursa-mcp
 ```
 
 ## Örnek sorular
