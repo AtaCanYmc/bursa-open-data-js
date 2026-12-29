@@ -1,4 +1,17 @@
-# bursa-open-data-js (v0.1.0)
-- Portal: https://acikyesil.bursa.bel.tr/api/3/action/
-- Gateway: https://bapi.bursa.bel.tr/apigateway/
-- Repo: https://github.com/AtaCanYmc/bursa-open-data-js
+# bursa-open-data-js
+
+> TypeScript/JavaScript client, CLI, and MCP server for Bursa Metropolitan Municipality open data. 6 service namespaces, 71 methods, no API key. ESM only, Node.js 22.12 or later. Not on npm yet: build from source. Docs are in Turkish; an English README is available.
+
+## Documentation
+- [Getting started](https://atacanymc.com.tr/bursa-open-data-js/docs/): install from source and first request
+- [Endpoint reference](https://atacanymc.com.tr/bursa-open-data-js/docs/ENDPOINTS/): every method with its upstream path and last probed status
+- [Code examples](https://atacanymc.com.tr/bursa-open-data-js/docs/EXAMPLES/): runnable GeoJSON, dam, market price, and CKAN snippets
+- [Configuration](https://atacanymc.com.tr/bursa-open-data-js/docs/CONFIGURATION/): cache, retry, timeouts, validation, and error classes
+- [CLI](https://atacanymc.com.tr/bursa-open-data-js/docs/CLI/): bursa-cli commands and output formats
+- [MCP server](https://atacanymc.com.tr/bursa-open-data-js/docs/MCP/): client setup, tools, and limits
+- [Troubleshooting](https://atacanymc.com.tr/bursa-open-data-js/docs/TROUBLESHOOTING/): known issues and fixes
+- [English README](https://github.com/AtaCanYmc/bursa-open-data-js/blob/main/README.en.md)
+
+## Upstream APIs
+- CKAN v3 portal: https://acikyesil.bursa.bel.tr/api/3/action/
+- API Gateway (REST and GeoJSON): https://bapi.bursa.bel.tr/apigateway/

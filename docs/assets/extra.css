@@ -1,0 +1,35 @@
+/* Tanıtım sayfasıyla aynı renkler (site/styles.css). */
+:root {
+  --md-primary-fg-color: #062c1e;
+  --md-primary-fg-color--light: #0f4431;
+  --md-primary-fg-color--dark: #04150e;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #b3cdc0;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #047857;
+  --md-accent-fg-color: #92600a;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 156;
+  --md-default-bg-color: #04150e;
+  --md-code-bg-color: #0a2a1d;
+  --md-typeset-a-color: #5eddb0;
+  --md-accent-fg-color: #fbbf24;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset td:first-child code {
+  white-space: nowrap;
+}
