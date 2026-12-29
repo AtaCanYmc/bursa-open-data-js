@@ -1,0 +1,4 @@
+# bursa-open-data-js (v0.1.0)
+- Portal: https://acikyesil.bursa.bel.tr/api/3/action/
+- Gateway: https://bapi.bursa.bel.tr/apigateway/
+- Repo: https://github.com/AtaCanYmc/bursa-open-data-js

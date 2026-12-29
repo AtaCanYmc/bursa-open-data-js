@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Ana Sayfa — bursa-open-data-js</title>
+  <meta name="description" content="Bursa Open Data JS SDK, CLI ve MCP">
+  <link rel="canonical" href="https://atacanymc.github.io/bursa-open-data-js/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="bursa-open-data-js logo" width="32" height="32">
+        <span>bursa-open-data-js</span>
+        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html#playground" class="nav-link active">Canlı Demo</a>
+        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
+        <a href="CLI.html" class="nav-link ">CLI</a>
+        <a href="MCP.html" class="nav-link ">MCP</a>
+      </nav>
+      <a href="https://github.com/AtaCanYmc/bursa-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Bursa Açık Yeşil ve API Gateway için TypeScript istemcisi, CLI ve MCP sunucusu.</h1>
+        <p><code>acikyesil.bursa.bel.tr</code> (50 CKAN veri seti) ve <code>bapi.bursa.bel.tr/apigateway/</code> (BUSKİ, Belediye, Turizm GeoJSON, CBS, BESAŞ/BURFAŞ/BURULAŞ) servislerini tek pakette kullanın.</p>
+        <a href="#playground" class="btn-primary">Canlı CKAN Demosu</a>
+      </div>
+      <pre><code>import { BursaAPI } from "bursa-open-data-js";
+
+const api = new BursaAPI({ cache: true, retry: true });
+const baraj = await api.buski.getBarajDolulukGunluk();
+const hal = await api.belediye.getHalFiyatlari();
+const muzeler = await api.turizm.getMuzeler();</code></pre>
+    </div>
+  </section>
+  <section id="playground" class="section">
+    <div class="container">
+      <h2>Canlı Bursa Açık Yeşil CKAN Demosu</h2>
+      <div class="playground-box">
+        <form id="ckan-form" class="playground-controls">
+          <input type="text" id="ckan-query" value="buski" placeholder="Örn: buski, baraj, hal, park, wifi...">
+          <button type="submit" class="btn-primary">Sorgula</button>
+        </form>
+        <div class="preset-chips">
+          <button type="button" class="chip" data-query="buski">BUSKİ</button>
+          <button type="button" class="chip" data-query="baraj">Baraj</button>
+          <button type="button" class="chip" data-query="hal">Hal</button>
+          <button type="button" class="chip" data-query="park">Park</button>
+          <button type="button" class="chip" data-query="wifi">WiFi</button>
+        </div>
+        <div id="ckan-status">Hazır.</div>
+        <div id="ckan-results" class="playground-results"></div>
+      </div>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>bursa-open-data-js</strong> · Apache-2.0 Lisansı</div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

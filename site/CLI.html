@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>CLI Kılavuzu — bursa-open-data-js</title>
+  <meta name="description" content="CLI Kılavuzu — bursa-open-data-js">
+  <link rel="canonical" href="https://atacanymc.github.io/bursa-open-data-js/CLI.html">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="bursa-open-data-js logo" width="32" height="32">
+        <span>bursa-open-data-js</span>
+        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html#playground" class="nav-link ">Canlı Demo</a>
+        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
+        <a href="CLI.html" class="nav-link active">CLI</a>
+        <a href="MCP.html" class="nav-link ">MCP</a>
+      </nav>
+      <a href="https://github.com/AtaCanYmc/bursa-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <main><div class="container"><article class="doc-article"><h1>CLI Rehberi (<code>bursa-cli</code>)</h1>
+<pre><code>npm run build
+node dist/cli/index.js search buski --limit 5
+node dist/cli/index.js inspect baraj-doluluk
+node dist/cli/index.js hal --limit 10
+node dist/cli/index.js etkinlik --format json
+node dist/cli/index.js baraj --format json
+node dist/cli/index.js endpoints
+node dist/cli/index.js call turizm.getTiyatrolar --format json
+node dist/cli/index.js call belediye.getMeclisKararDetayi 467 --format json
+node dist/cli/index.js health
+node dist/cli/index.js completion zsh</code></pre>
+<p>Tüm veri komutları <code>-f, --format &lt;table|json|csv|ndjson&gt;</code>, <code>--timeout &lt;ms&gt;</code>, <code>--pretty</code> ve <code>--compact</code> seçeneklerini destekler.</p></article></div></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>bursa-open-data-js</strong> · Apache-2.0 Lisansı</div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

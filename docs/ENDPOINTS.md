@@ -1,0 +1,8 @@
+# Endpoint Referansı
+
+- `api.ckan` (`https://acikyesil.bursa.bel.tr/api/3/action/`): `searchPackages`, `getPackage`, `listPackages`, `query`, `searchDatastore`, `dumpDatastore`, `listOrganizations`, `listGroups`, `listTags`, `getResource`, `getOrganization`, `getGroup`, `getTag`, `getPortalStatus`
+- `api.buski` (`bbbAcikVeri_Buski/...`): `getBarajDolulukAnlik`, `getBarajDolulukGunluk`, `getBarajDolulukAylik`, `getBarajDolulukYillik`, `getBarajVerilenSuGunluk`, `getBarajVerilenSuAylik`, `getBarajVerilenSuYillik`, `getAboneSayilari`, `getHizmetNoktalari`, `getSuKesintileri`
+- `api.belediye` (`acikveri/...`): `getHalFiyatlari`, `getEtkinlikler`, `getHaberler`, `getDuyurular`, `getMuhtarlar`, `getMeclisKararlari`, `getMeclisKararDetayi`, `getYayinlar`, `getIdariYapi`, `getIhaleler`, `getOnemliNumaralar`, `getWifiNoktalari`, `getCanliKameralar`, `getTrafikKameralari`, `getProjeler`
+- `api.turizm` (`acik_veri_turizm/...`, GeoJSON): `getMuzeler`, `getKutuphaneler`, `getParklar`, `getPlajlar`, `getTarihiHamamlar`, `getHanlarVeCarsilar`, `getCamilerVeTurbeler`, `getTermalKaplicalar`, `getLezzetDuraklari`, `getUnescoMirasAlanlari`, `getSanalTurlar`, `getKongreVeKulturMerkezleri`, `getPiknikAlanlari`, `getMaceraSporlari`, `getKiliseVeHavralar`, `getArkeolojikAlanlar`, `getTiyatrolar`, `getKaleVeKopruler`, `getSimgeselEserler`, `getUludagDogalGuzellikler`
+- `api.cbs` (`bbbAcikVeri_Cbs/...`, GeoJSON / JSON): `getToplanmaAlanlari`, `getIlceSinirlari`, `getMahalleSinirlari`, `getIlceNufus`, `getPazarAlanlari`, `getDenizVeGoller`, `getAkarsular`, `getDiniTesisler`
+- `api.istirakler`: `getBesasBayileri`, `getBurfasSosyalTesisler`, `getBurfasMenuler`, `getBurulasDuyurular`

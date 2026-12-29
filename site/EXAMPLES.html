@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kod Örnekleri — bursa-open-data-js</title>
+  <meta name="description" content="Kod Örnekleri — bursa-open-data-js">
+  <link rel="canonical" href="https://atacanymc.github.io/bursa-open-data-js/EXAMPLES.html">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="bursa-open-data-js logo" width="32" height="32">
+        <span>bursa-open-data-js</span>
+        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html#playground" class="nav-link ">Canlı Demo</a>
+        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link active">Örnekler</a>
+        <a href="CLI.html" class="nav-link ">CLI</a>
+        <a href="MCP.html" class="nav-link ">MCP</a>
+      </nav>
+      <a href="https://github.com/AtaCanYmc/bursa-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <main><div class="container"><article class="doc-article"><h1>Kod Örnekleri</h1>
+<pre><code>import { BursaAPI, checkApiHealth } from &quot;bursa-open-data-js&quot;;
+
+const api = new BursaAPI({ cache: true, retry: true });
+
+// Hal fiyatları
+const hal = await api.belediye.getHalFiyatlari();
+console.log(hal.slice(0, 5));
+
+// BUSKİ günlük baraj doluluk
+const baraj = await api.buski.getBarajDolulukGunluk();
+console.log(baraj.parametreler);
+
+// Turizm müzeler (doğrudan GeoJSON FeatureCollection)
+const muzeler = await api.turizm.getMuzeler();
+console.log(&quot;Müze sayısı:&quot;, muzeler.features.length);
+
+// Sağlık kontrolü
+const health = await checkApiHealth(api);
+console.log(health.overallStatus);</code></pre></article></div></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>bursa-open-data-js</strong> · Apache-2.0 Lisansı</div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
