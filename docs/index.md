@@ -4,23 +4,19 @@
 
 ## Kurulum
 
-Node.js 22.12 veya üzeri gerekir. Paket npm'de henüz yayımlanmadı, bu yüzden kaynaktan derlenir:
+Node.js 22.12 veya üzeri gerekir.
 
 ```bash
-git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
-cd bursa-open-data-js
-npm install
-npm run build
-npm link
-```
-
-`npm link`, `bursa-cli` ve `bursa-mcp` komutlarını sisteminize ekler. Kütüphaneyi kendi projenizde kullanmak için proje klasörünüzde klonun yolunu verin:
-
-```bash
-npm install ../bursa-open-data-js
+npm install bursa-open-data-js
 ```
 
 Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
+
+`bursa-cli` ve `bursa-mcp` komutlarını her dizinden kullanmak için paketi genel olarak kurun:
+
+```bash
+npm install -g bursa-open-data-js
+```
 
 ## İlk istek
 

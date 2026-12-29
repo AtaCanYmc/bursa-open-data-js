@@ -1,9 +1,11 @@
 # bursa-open-data-js
 
-> TypeScript/JavaScript client, CLI, and MCP server for Bursa Metropolitan Municipality open data. 6 service namespaces, 71 methods, no API key. ESM only, Node.js 22.12 or later. Not on npm yet: build from source. Docs are in Turkish; an English README is available.
+> TypeScript/JavaScript client, CLI, and MCP server for Bursa Metropolitan Municipality open data. 6 service namespaces, 71 methods, no API key. ESM only, Node.js 22.12 or later. Docs are in Turkish; an English README is available.
+
+Install: `npm install bursa-open-data-js`
 
 ## Documentation
-- [Getting started](https://atacanymc.com.tr/bursa-open-data-js/docs/): install from source and first request
+- [Getting started](https://atacanymc.com.tr/bursa-open-data-js/docs/): install and first request
 - [Endpoint reference](https://atacanymc.com.tr/bursa-open-data-js/docs/ENDPOINTS/): every method with its upstream path and last probed status
 - [Code examples](https://atacanymc.com.tr/bursa-open-data-js/docs/EXAMPLES/): runnable GeoJSON, dam, market price, and CKAN snippets
 - [Configuration](https://atacanymc.com.tr/bursa-open-data-js/docs/CONFIGURATION/): cache, retry, timeouts, validation, and error classes

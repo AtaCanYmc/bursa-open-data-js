@@ -6,6 +6,7 @@
 
 # bursa-open-data-js
 
+[![npm](https://img.shields.io/npm/v/bursa-open-data-js)](https://www.npmjs.com/package/bursa-open-data-js)
 [![CI](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/bursa-open-data-js/actions/workflows/ci.yml)
 [![Lisans](https://img.shields.io/badge/lisans-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
@@ -16,17 +17,11 @@ Bursa Büyükşehir Belediyesi API Gateway servisleri ve Bursa Açık Yeşil por
 
 ## Kurulum
 
-Paket npm'de henüz yayımlanmadı. Node.js 22.12 veya üzeriyle kaynaktan derleyin:
-
 ```bash
-git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
-cd bursa-open-data-js
-npm install
-npm run build
-npm link
+npm install bursa-open-data-js
 ```
 
-`npm link`, `bursa-cli` ve `bursa-mcp` komutlarını ekler. Kütüphaneyi kendi projenize `npm install ../bursa-open-data-js` ile kurun. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
+Node.js 22.12 veya üzeri gerekir. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
 
 ## Kullanım
 
@@ -53,7 +48,7 @@ console.log(hal[0].urun_ad, hal[0].min, hal[0].max);
 ### CLI
 
 ```bash
-bursa-cli hal --limit 4
+npx -y -p bursa-open-data-js bursa-cli hal --limit 4
 ```
 
 ```text
@@ -77,8 +72,8 @@ Claude Desktop, Cursor ve diğer MCP istemcilerinin yapılandırmasına ekleyin:
 {
   "mcpServers": {
     "bursa-open-data": {
-      "command": "node",
-      "args": ["/mutlak/yol/bursa-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "bursa-open-data-js", "bursa-mcp"]
     }
   }
 }
@@ -128,6 +123,9 @@ flowchart LR
 ## Geliştirme
 
 ```bash
+git clone https://github.com/AtaCanYmc/bursa-open-data-js.git
+cd bursa-open-data-js
+npm install
 make check         # derleme, tip denetimi, lint ve çevrimdışı testler
 npm run test:live  # canlı belediye servislerine karşı testler
 ```

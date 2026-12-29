@@ -52,7 +52,8 @@
         <h1>Bursa'nın açık verisi, kodunuzun içinde.</h1>
         <p>Baraj doluluğu, hal fiyatları, toplanma alanları, turizm noktaları ve ilçe sınırları. TypeScript'ten, terminalden veya yapay zeka asistanınızdan sorgulayın. API anahtarı gerekmez.</p>
         <p class="actions"><a class="primary" href="docs/#kurulum">Kurulum</a><a href="docs/EXAMPLES/">Kod örnekleri</a></p>
-        <p class="fine">Sürüm 0.1.0<!-- x-release-please-version -->, Node.js 22.12 ve üzeri, Apache-2.0. npm'de henüz yayımlanmadı, kaynaktan kurulur.</p>
+        <p class="fine">Sürüm 0.1.0<!-- x-release-please-version -->, Node.js 22.12 ve üzeri, Apache-2.0.</p>
+        <p><code>npm install bursa-open-data-js</code></p>
       </div>
       <figure class="atlas">
         <!-- map:start -->
@@ -152,7 +153,8 @@ const plajlar = await api.turizm.getPlajlar();</code></pre>
         <pre tabindex="0"><code>{
   "mcpServers": {
     "bursa-open-data": {
-      "command": "bursa-mcp"
+      "command": "npx",
+      "args": ["-y", "-p", "bursa-open-data-js", "bursa-mcp"]
     }
   }
 }</code></pre>
@@ -203,6 +205,7 @@ const plajlar = await api.turizm.getPlajlar();</code></pre>
     <p>Bursa Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan, Apache-2.0 lisanslı bağımsız bir projedir.</p>
     <nav aria-label="Alt gezinti">
       <a href="docs/">Dokümantasyon</a>
+      <a href="https://www.npmjs.com/package/bursa-open-data-js">npm</a>
       <a href="docs/TROUBLESHOOTING/">Sorun giderme</a>
       <a href="https://github.com/AtaCanYmc/bursa-open-data-js/blob/main/CHANGELOG.md">Değişiklikler</a>
       <a href="https://github.com/AtaCanYmc/bursa-open-data-js/issues">Sorun bildir</a>
